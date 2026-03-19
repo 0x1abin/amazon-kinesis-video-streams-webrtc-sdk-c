@@ -80,6 +80,12 @@ add_executable(
         discoverNatBehavior.c)
 target_link_libraries(discoverNatBehavior kvsWebrtcClient ${EXTRA_DEPS})
 
+# Minimal embedded example - NO signaling/libwebsockets dependency
+add_executable(
+        embedded_minimal_master
+        embedded_minimal_master.c)
+target_link_libraries(embedded_minimal_master kvsWebrtcClient kvspicUtils ${EXTRA_DEPS})
+
 if(GST_FOUND)
   add_executable(
     kvsWebrtcClientMasterGstSample
@@ -106,7 +112,7 @@ if(GST_FOUND)
   )
 endif()
 
-install(TARGETS kvsWebrtcClientMaster kvsWebrtcClientViewer discoverNatBehavior
+install(TARGETS kvsWebrtcClientMaster kvsWebrtcClientViewer discoverNatBehavior embedded_minimal_master
   RUNTIME DESTINATION bin
 )
 
